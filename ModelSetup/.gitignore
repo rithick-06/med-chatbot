@@ -1,0 +1,21 @@
+# Ignore Python virtual environments
+medi_bot/
+venv/
+.env
+
+# Ignore databases
+*.db
+
+# Ignore Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ignore package metadata
+*.egg-info/
+*.dist-info/
+
+# Ignore IDE/editor files
+.vscode/
+.idea/

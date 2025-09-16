@@ -1,0 +1,23 @@
+fastapi
+uvicorn[standard]
+requests
+python-dotenv
+langchain
+langchain-ollama
+ollama
+langchain-ollama    # LangChain Ollama integration
+langchain-community
+faiss-cpu
+sentence-transformers
+tiktoken
+beautifulsoup4
+pdfplumber
+pandas
+sqlalchemy
+alembic
+apscheduler
+python-multipart
+pytest
+pytest-asyncio
+spacy
+geopy

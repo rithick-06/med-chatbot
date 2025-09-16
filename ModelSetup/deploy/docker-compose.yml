@@ -1,0 +1,41 @@
+# deploy/docker-compose.yml
+version: "3.9"
+services:
+  bot:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: whatsapp-bot
+    command: ["webhooks"]
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=/app/outbreak.db
+      - FAISS_DIR=/app/kb/faiss_index
+      - TWILIO_ACCOUNT_SID=${TWILIO_ACCOUNT_SID}
+      - TWILIO_AUTH_TOKEN=${TWILIO_AUTH_TOKEN}
+      - TWILIO_WHATSAPP_FROM=${TWILIO_WHATSAPP_FROM}
+      - TWILIO_SMS_FROM=${TWILIO_SMS_FROM}
+      - TWILIO_VOICE_FROM=${TWILIO_VOICE_FROM}
+      - OLLAMA_HOST=${OLLAMA_HOST}
+      - NEWS_SOURCES=${NEWS_SOURCES}
+      - NEWS_POLL_HOURS=${NEWS_POLL_HOURS}
+    volumes:
+      - ../kb/faiss_index:/app/kb/faiss_index
+      - ../outbreak.db:/app/outbreak.db
+
+  news-updater:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: news-updater
+    command: ["news-updater"]
+    environment:
+      - DATABASE_URL=/app/outbreak.db
+      - FAISS_DIR=/app/kb/faiss_index
+      - OLLAMA_HOST=${OLLAMA_HOST}
+      - NEWS_SOURCES=${NEWS_SOURCES}
+      - NEWS_POLL_HOURS=${NEWS_POLL_HOURS}
+    volumes:
+      - ../kb/faiss_index:/app/kb/faiss_index
+      - ../outbreak.db:/app/outbreak.db
